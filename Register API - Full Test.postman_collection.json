@@ -1,0 +1,446 @@
+{
+  "info": {
+    "_postman_id": "bd34e363-2bf0-4221-aee6-265308fe7739",
+    "name": "Register API - Full Test",
+    "description": "API لتسجيل مستخدم جديد - جميع حالات الاستجابة جاهزة للاختبار",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52115994",
+    "_collection_link": "https://go.postman.co/collection/52115994-bd34e363-2bf0-4221-aee6-265308fe7739?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Register - Success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "Ahmed Ali",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "ahmed@example.com",
+              "type": "text"
+            },
+            {
+              "key": "pw",
+              "value": "12345",
+              "type": "text"
+            },
+            {
+              "key": "phone",
+              "value": "0123456789",
+              "type": "text"
+            },
+            {
+              "key": "location",
+              "value": "Cairo",
+              "type": "text"
+            },
+            {
+              "key": "userType",
+              "value": "user",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_reg.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_reg.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"name\": \"Ahmed Ali\",\n  \"email\": \"ahmed@example.com\",\n  \"phone\": \"0123456789\",\n  \"location\": \"Cairo\",\n  \"profileImage\": \"profile.png\",\n  \"userType\": \"user\",\n  \"createdAt\": \"2026-02-06 12:00:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Register - Invalid Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "Ahmed Ali",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "invalid-email",
+              "type": "text"
+            },
+            {
+              "key": "pw",
+              "value": "12345",
+              "type": "text"
+            },
+            {
+              "key": "phone",
+              "value": "0123456789",
+              "type": "text"
+            },
+            {
+              "key": "location",
+              "value": "Cairo",
+              "type": "text"
+            },
+            {
+              "key": "userType",
+              "value": "user",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_reg.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_reg.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Invalid Email",
+          "originalRequest": {
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\": \"error\",\n  \"message\": \"الايميل غير صالح\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Register - Email Already Exists",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "Ahmed Ali",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "existing@example.com",
+              "type": "text"
+            },
+            {
+              "key": "pw",
+              "value": "12345",
+              "type": "text"
+            },
+            {
+              "key": "phone",
+              "value": "0123456789",
+              "type": "text"
+            },
+            {
+              "key": "location",
+              "value": "Cairo",
+              "type": "text"
+            },
+            {
+              "key": "userType",
+              "value": "user",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_reg.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_reg.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Email Already Exists",
+          "originalRequest": {
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\": \"error\",\n  \"message\": \"الايميل موجود بالفعل\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Register - Phone Already Exists",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "Ahmed Ali",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "ahmed@example.com",
+              "type": "text"
+            },
+            {
+              "key": "pw",
+              "value": "12345",
+              "type": "text"
+            },
+            {
+              "key": "phone",
+              "value": "0123456789",
+              "type": "text"
+            },
+            {
+              "key": "location",
+              "value": "Cairo",
+              "type": "text"
+            },
+            {
+              "key": "userType",
+              "value": "user",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_reg.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_reg.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Phone Already Exists",
+          "originalRequest": {
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\": \"error\",\n  \"message\": \"الهاتف موجود بالفعل\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Register - Missing Fields",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "pw",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "phone",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "location",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "userType",
+              "value": "",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_reg.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_reg.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Missing Fields",
+          "originalRequest": {
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\": \"error\",\n  \"message\": \"أدخل كل البيانات\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Register - Wrong Method",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_reg.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_reg.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Wrong Method",
+          "originalRequest": {
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\": \"error\",\n  \"message\": \"طريقة طلب غير صحيحة\"\n}"
+        }
+      ]
+    }
+  ]
+}

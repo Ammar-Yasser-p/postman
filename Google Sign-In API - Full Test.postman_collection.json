@@ -1,0 +1,267 @@
+{
+  "info": {
+    "_postman_id": "b9cf47fa-8b9c-4e43-861a-7204d4cd87ae",
+    "name": "Google Sign-In API - Full Test",
+    "description": "API لتسجيل/تسجيل دخول باستخدام Google Sign-In مع جميع حالات الاستجابة.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52115994",
+    "_collection_link": "https://go.postman.co/collection/52115994-b9cf47fa-8b9c-4e43-861a-7204d4cd87ae?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Google Sign-In - Success Existing User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id_token",
+              "value": "EXISTING_USER_ID_TOKEN",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/google_login.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "google_login.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Existing User",
+          "originalRequest": {
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\": \"success\",\n  \"id\": 1,\n  \"name\": \"User Name\",\n  \"email\": \"test@example.com\",\n  \"phone\": \"0123456789\",\n  \"location\": \"Cairo\",\n  \"profileImage\": \"profile.png\",\n  \"userType\": \"user\",\n  \"createdAt\": \"2026-02-06 12:00:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Google Sign-In - Success New User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id_token",
+              "value": "NEW_USER_ID_TOKEN",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/google_login.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "google_login.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success New User",
+          "originalRequest": {
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\": \"success-continue\",\n  \"id\": 2,\n  \"name\": \"New User\",\n  \"email\": \"newuser@example.com\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Google Sign-In - Invalid Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id_token",
+              "value": "INVALID_TOKEN",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/google_login.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "google_login.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Invalid Token",
+          "originalRequest": {
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\": \"error\",\n  \"message\": \"Invalid token\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Google Sign-In - Missing id_token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id_token",
+              "value": "",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/google_login.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "google_login.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Missing id_token",
+          "originalRequest": {
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\": \"error\",\n  \"message\": \"أدخل كل البيانات\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Google Sign-In - Wrong Method",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://15.235.75.147/api/page/google_login.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "google_login.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Wrong Method",
+          "originalRequest": {
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\": \"error\",\n  \"message\": \"طريقة طلب غير صحيحة\"\n}"
+        }
+      ]
+    }
+  ]
+}
