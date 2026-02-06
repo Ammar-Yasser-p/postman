@@ -1,11 +1,11 @@
 {
   "info": {
-    "_postman_id": "b2ac932d-e64f-4c2e-a796-43d523f88959",
+    "_postman_id": "718789d5-84c9-480b-bf11-da85c5a85765",
     "name": "Login API - Full Test",
-    "description": "API لتسجيل الدخول - جميع حالات الاستجابة جاهزة للاختبار",
+    "description": "API تسجيل الدخول مع جميع حالات الاختبار",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "52115994",
-    "_collection_link": "https://go.postman.co/collection/52115994-b2ac932d-e64f-4c2e-a796-43d523f88959?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/52115994-718789d5-84c9-480b-bf11-da85c5a85765?source=collection_link"
   },
   "item": [
     {
@@ -51,70 +51,44 @@
       },
       "response": [
         {
-          "name": "Success Response",
+          "name": "Success",
           "originalRequest": {
-            "header": [],
-            "url": {
-              "raw": ""
-            }
-          },
-          "status": "OK",
-          "code": 200,
-          "_postman_previewlanguage": "Text",
-          "header": [],
-          "cookie": [],
-          "body": "{\n  \"status\": \"success\",\n  \"id\": 1,\n  \"name\": \"User Name\",\n  \"email\": \"test@example.com\",\n  \"phone\": \"0123456789\",\n  \"location\": \"Cairo\",\n  \"profileImage\": \"profile.png\",\n  \"userType\": \"user\",\n  \"createdAt\": \"2026-01-01 12:00:00\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "Login - Invalid Email",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/x-www-form-urlencoded"
-          }
-        ],
-        "body": {
-          "mode": "urlencoded",
-          "urlencoded": [
-            {
-              "key": "email",
-              "value": "invalid-email",
-              "type": "text"
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "test@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "pass",
+                  "value": "12345",
+                  "type": "text"
+                }
+              ]
             },
-            {
-              "key": "pass",
-              "value": "12345",
-              "type": "text"
-            }
-          ]
-        },
-        "url": {
-          "raw": "http://15.235.75.147/api/page/auth_log.php",
-          "protocol": "http",
-          "host": [
-            "15",
-            "235",
-            "75",
-            "147"
-          ],
-          "path": [
-            "api",
-            "page",
-            "auth_log.php"
-          ]
-        }
-      },
-      "response": [
-        {
-          "name": "Invalid Email",
-          "originalRequest": {
-            "header": [],
             "url": {
-              "raw": ""
+              "raw": "http://15.235.75.147/api/page/auth_log.php",
+              "protocol": "http",
+              "host": [
+                "15",
+                "235",
+                "75",
+                "147"
+              ],
+              "path": [
+                "api",
+                "page",
+                "auth_log.php"
+              ]
             }
           },
           "status": "OK",
@@ -122,71 +96,12 @@
           "_postman_previewlanguage": "Text",
           "header": [],
           "cookie": [],
-          "body": "{\n  \"status\": \"error\",\n  \"message\": \"الايميل غير صالح\"\n}"
+          "body": "{\n  \"status\":\"success\",\n  \"id\":1,\n  \"name\":\"User\",\n  \"email\":\"test@example.com\",\n  \"phone\":\"0123456789\",\n  \"location\":\"Cairo\",\n  \"profileImage\":\"profile.png\",\n  \"userType\":\"user\",\n  \"createdAt\":\"2026-02-01\"\n}"
         }
       ]
     },
     {
-      "name": "Login - Email Already Exists",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/x-www-form-urlencoded"
-          }
-        ],
-        "body": {
-          "mode": "urlencoded",
-          "urlencoded": [
-            {
-              "key": "email",
-              "value": "existing@example.com",
-              "type": "text"
-            },
-            {
-              "key": "pass",
-              "value": "12345",
-              "type": "text"
-            }
-          ]
-        },
-        "url": {
-          "raw": "http://15.235.75.147/api/page/auth_log.php",
-          "protocol": "http",
-          "host": [
-            "15",
-            "235",
-            "75",
-            "147"
-          ],
-          "path": [
-            "api",
-            "page",
-            "auth_log.php"
-          ]
-        }
-      },
-      "response": [
-        {
-          "name": "Email Already Exists",
-          "originalRequest": {
-            "header": [],
-            "url": {
-              "raw": ""
-            }
-          },
-          "status": "OK",
-          "code": 200,
-          "_postman_previewlanguage": "Text",
-          "header": [],
-          "cookie": [],
-          "body": "{\n  \"status\": \"error\",\n  \"message\": \"الايميل موجود بالفعل\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "Login - Wrong Credentials",
+      "name": "Login - Wrong Password",
       "request": {
         "method": "POST",
         "header": [
@@ -228,11 +143,44 @@
       },
       "response": [
         {
-          "name": "Wrong Credentials",
+          "name": "Wrong Data",
           "originalRequest": {
-            "header": [],
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "test@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "pass",
+                  "value": "wrongpass",
+                  "type": "text"
+                }
+              ]
+            },
             "url": {
-              "raw": ""
+              "raw": "http://15.235.75.147/api/page/auth_log.php",
+              "protocol": "http",
+              "host": [
+                "15",
+                "235",
+                "75",
+                "147"
+              ],
+              "path": [
+                "api",
+                "page",
+                "auth_log.php"
+              ]
             }
           },
           "status": "OK",
@@ -240,12 +188,12 @@
           "_postman_previewlanguage": "Text",
           "header": [],
           "cookie": [],
-          "body": "{\n  \"status\": \"error\",\n  \"message\": \"بيانات الدخول غير صحيحة\"\n}"
+          "body": "{\n  \"status\":\"error\",\n  \"message\":\"بيانات الدخول غير صحيحة\"\n}"
         }
       ]
     },
     {
-      "name": "Login - Missing Fields",
+      "name": "Login - Invalid Email",
       "request": {
         "method": "POST",
         "header": [
@@ -259,12 +207,12 @@
           "urlencoded": [
             {
               "key": "email",
-              "value": "",
+              "value": "bademail",
               "type": "text"
             },
             {
               "key": "pass",
-              "value": "",
+              "value": "12345",
               "type": "text"
             }
           ]
@@ -287,11 +235,44 @@
       },
       "response": [
         {
-          "name": "Missing Fields",
+          "name": "Invalid Email",
           "originalRequest": {
-            "header": [],
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "bademail",
+                  "type": "text"
+                },
+                {
+                  "key": "pass",
+                  "value": "12345",
+                  "type": "text"
+                }
+              ]
+            },
             "url": {
-              "raw": ""
+              "raw": "http://15.235.75.147/api/page/auth_log.php",
+              "protocol": "http",
+              "host": [
+                "15",
+                "235",
+                "75",
+                "147"
+              ],
+              "path": [
+                "api",
+                "page",
+                "auth_log.php"
+              ]
             }
           },
           "status": "OK",
@@ -299,7 +280,77 @@
           "_postman_previewlanguage": "Text",
           "header": [],
           "cookie": [],
-          "body": "{\n  \"status\": \"error\",\n  \"message\": \"أدخل كل البيانات\"\n}"
+          "body": "{\n  \"status\":\"error\",\n  \"message\":\"الايميل غير صالح\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Login - Missing Fields",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": []
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_log.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_log.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Missing Fields",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "http://15.235.75.147/api/page/auth_log.php",
+              "protocol": "http",
+              "host": [
+                "15",
+                "235",
+                "75",
+                "147"
+              ],
+              "path": [
+                "api",
+                "page",
+                "auth_log.php"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\":\"error\",\n  \"message\":\"أدخل كل البيانات\"\n}"
         }
       ]
     },
@@ -328,9 +379,22 @@
         {
           "name": "Wrong Method",
           "originalRequest": {
+            "method": "GET",
             "header": [],
             "url": {
-              "raw": ""
+              "raw": "http://15.235.75.147/api/page/auth_log.php",
+              "protocol": "http",
+              "host": [
+                "15",
+                "235",
+                "75",
+                "147"
+              ],
+              "path": [
+                "api",
+                "page",
+                "auth_log.php"
+              ]
             }
           },
           "status": "OK",
@@ -338,7 +402,7 @@
           "_postman_previewlanguage": "Text",
           "header": [],
           "cookie": [],
-          "body": "{\n  \"status\": \"error\",\n  \"message\": \"طريقة طلب غير صحيحة\"\n}"
+          "body": "{\n  \"status\":\"error\",\n  \"message\":\"طريقة طلب غير صحيحة\"\n}"
         }
       ]
     }
