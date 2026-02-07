@@ -1,0 +1,292 @@
+{
+  "info": {
+    "_postman_id": "ff9d983a-e7db-4604-b4db-5ed7477bfe2a",
+    "name": "Add Review API",
+    "description": "API لإضافة تقييم (Review) باستخدام JSON",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52115994",
+    "_collection_link": "https://go.postman.co/collection/52115994-ff9d983a-e7db-4604-b4db-5ed7477bfe2a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Add Review - Success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"propId\": 5,\n  \"userId\": 2,\n  \"rating\": 4,\n  \"title\": \"مكان ممتاز\",\n  \"content\": \"الشقة نظيفة والمكان هادي جدا\"\n}"
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_add_review.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_add_review.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propId\": 5,\n  \"userId\": 2,\n  \"rating\": 4,\n  \"title\": \"مكان ممتاز\",\n  \"content\": \"الشقة نظيفة والمكان هادي جدا\"\n}"
+            },
+            "url": {
+              "raw": "http://15.235.75.147/api/page/auth_add_review.php",
+              "protocol": "http",
+              "host": [
+                "15",
+                "235",
+                "75",
+                "147"
+              ],
+              "path": [
+                "api",
+                "page",
+                "auth_add_review.php"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\": \"success\",\n  \"reviewId\": 12,\n  \"message\": \"Review added successfully\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Add Review - Invalid JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_add_review.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_add_review.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Invalid JSON",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://15.235.75.147/api/page/auth_add_review.php",
+              "protocol": "http",
+              "host": [
+                "15",
+                "235",
+                "75",
+                "147"
+              ],
+              "path": [
+                "api",
+                "page",
+                "auth_add_review.php"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\":\"error\",\n  \"message\":\"Invalid JSON\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Add Review - Invalid Rating",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"propId\": 5,\n  \"userId\": 2,\n  \"rating\": 7,\n  \"title\": \"سيئ\",\n  \"content\": \"غير مناسب\"\n}"
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_add_review.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_add_review.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Invalid Rating",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propId\": 5,\n  \"userId\": 2,\n  \"rating\": 7,\n  \"title\": \"سيئ\",\n  \"content\": \"غير مناسب\"\n}"
+            },
+            "url": {
+              "raw": "http://15.235.75.147/api/page/auth_add_review.php",
+              "protocol": "http",
+              "host": [
+                "15",
+                "235",
+                "75",
+                "147"
+              ],
+              "path": [
+                "api",
+                "page",
+                "auth_add_review.php"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\":\"error\",\n  \"message\":\"Invalid Rating\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Add Review - Duplicate Review",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"propId\": 5,\n  \"userId\": 2,\n  \"rating\": 5,\n  \"title\": \"رائع\",\n  \"content\": \"تم التقييم مسبقاً\"\n}"
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_add_review.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_add_review.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Already Reviewed",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propId\": 5,\n  \"userId\": 2,\n  \"rating\": 5,\n  \"title\": \"رائع\",\n  \"content\": \"تم التقييم مسبقاً\"\n}"
+            },
+            "url": {
+              "raw": "http://15.235.75.147/api/page/auth_add_review.php",
+              "protocol": "http",
+              "host": [
+                "15",
+                "235",
+                "75",
+                "147"
+              ],
+              "path": [
+                "api",
+                "page",
+                "auth_add_review.php"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\":\"error\",\n  \"message\":\"You already reviewed this property\"\n}"
+        }
+      ]
+    }
+  ]
+}

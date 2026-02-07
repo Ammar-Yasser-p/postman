@@ -1,0 +1,44 @@
+{
+  "info": {
+    "_postman_id": "0f45d30d-6488-47fc-b7b8-28d53d73eb2f",
+    "name": "Update Review API",
+    "description": "API لتحديث تقييم (Review) عقار باستخدام JSON POST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52115994",
+    "_collection_link": "https://go.postman.co/collection/52115994-0f45d30d-6488-47fc-b7b8-28d53d73eb2f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Update Review",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"reviewId\": 12,\n    \"userId\": 5,\n    \"rating\": 4,\n    \"title\": \"جيد جدًا\",\n    \"content\": \"التجربة كانت ممتازة\"\n}"
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_update_review.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_update_review.php"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

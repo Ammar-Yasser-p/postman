@@ -1,0 +1,222 @@
+{
+  "info": {
+    "_postman_id": "7554ca26-40d4-441c-b56f-60b36111cee8",
+    "name": "Favorite API",
+    "description": "API لإضافة أو حذف عقار من المفضلة (Toggle)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52115994",
+    "_collection_link": "https://go.postman.co/collection/52115994-7554ca26-40d4-441c-b56f-60b36111cee8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Favorite - Add",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 2,\n  \"propId\": 5\n}"
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_toggle_fav.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_toggle_fav.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Added",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 2,\n  \"propId\": 5\n}"
+            },
+            "url": {
+              "raw": "http://15.235.75.147/api/page/auth_toggle_fav.php",
+              "protocol": "http",
+              "host": [
+                "15",
+                "235",
+                "75",
+                "147"
+              ],
+              "path": [
+                "api",
+                "page",
+                "auth_toggle_fav.php"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\":\"success\",\n  \"action\":\"Added\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Favorite - Remove",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 2,\n  \"propId\": 5\n}"
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_toggle_fav.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_toggle_fav.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Removed",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 2,\n  \"propId\": 5\n}"
+            },
+            "url": {
+              "raw": "http://15.235.75.147/api/page/auth_toggle_fav.php",
+              "protocol": "http",
+              "host": [
+                "15",
+                "235",
+                "75",
+                "147"
+              ],
+              "path": [
+                "api",
+                "page",
+                "auth_toggle_fav.php"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\":\"success\",\n  \"action\":\"Removed\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Favorite - Invalid Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 0,\n  \"propId\": 0\n}"
+        },
+        "url": {
+          "raw": "http://15.235.75.147/api/page/auth_toggle_fav.php",
+          "protocol": "http",
+          "host": [
+            "15",
+            "235",
+            "75",
+            "147"
+          ],
+          "path": [
+            "api",
+            "page",
+            "auth_toggle_fav.php"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Invalid Data",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 0,\n  \"propId\": 0\n}"
+            },
+            "url": {
+              "raw": "http://15.235.75.147/api/page/auth_toggle_fav.php",
+              "protocol": "http",
+              "host": [
+                "15",
+                "235",
+                "75",
+                "147"
+              ],
+              "path": [
+                "api",
+                "page",
+                "auth_toggle_fav.php"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"status\":\"error\",\n  \"message\":\"Invalid Data\"\n}"
+        }
+      ]
+    }
+  ]
+}
